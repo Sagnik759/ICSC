@@ -11,25 +11,42 @@ class ShapeGenerator {
      * @return A 2D array of integers (0 or 1)
      */
     public static int[][] generate_shape(int n, String shape) {
+        if (n < 5 || n > 51) {
+            throw new IllegalArgumentException("The given grid size is out of range");
+        }
 
-        // WRITE YOUR CODE HERE
-        System.out.print("Enter grid size: ");
-        n = scanner.nextInt();
-        System.out.print("Enter desired shape: ");
-        shape = scanner.nextLine();
-        if (shape == "checkerboard"){
-            for (int row = 0; row < n; row++ ) {
-                for ( int col = 0; col < n; col++ ) {
+        int[][] grid = new int[n][n];
+
+        if (shape.equals("checkerboard")) {
+            for (int row = 0; row < n; row++) {
+                for (int col = 0; col < n; col++) {
                     if ((row + col) % 2 == 0) {
-                        System.out.print("[1]"); // Dark square
+                        grid[row][col] = 1; // Dark square
                     } else {
-                        System.out.print("[0]"); // Light square
+                        grid[row][col] = 0; // Light square
+                    }
+                }
+            }
+        } else if (shape.equals("diamond")) {
+            if (n % 2 == 0) {
+                throw new IllegalArgumentException("Grid size should be odd");
+            }
+
+            int center = n / 2;
+            for (int row = 0; row < n; row++) {
+                for (int col = 0; col < n; col++) {
+                    // Manhattan distance from center
+                    int distance = Math.abs(row - center) + Math.abs(col - center);
+                    if (distance <= center) {
+                        grid[row][col] = 1; // Inside diamond
+                    } else {
+                        grid[row][col] = 0; // Outside diamond
                     }
                 }
             }
         }
 
-        return new int[n][n];
+        return grid;
     }
 
 
