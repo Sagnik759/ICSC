@@ -13,6 +13,21 @@ class ShapeGenerator {
     public static int[][] generate_shape(int n, String shape) {
 
         // WRITE YOUR CODE HERE
+        System.out.print("Enter grid size: ");
+        n = scanner.nextInt();
+        System.out.print("Enter desired shape: ");
+        shape = scanner.nextLine();
+        if (shape == "checkerboard"){
+            for (int row = 0; row < n; row++ ) {
+                for ( int col = 0; col < n; col++ ) {
+                    if ((row + col) % 2 == 0) {
+                        System.out.print("[1]"); // Dark square
+                    } else {
+                        System.out.print("[0]"); // Light square
+                    }
+                }
+            }
+        }
 
         return new int[n][n];
     }
