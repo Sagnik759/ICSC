@@ -44,6 +44,8 @@ class ShapeGenerator {
                     }
                 }
             }
+        } else {
+            throw new IllegalArgumentException("Invalid shape type");
         }
 
         return grid;
